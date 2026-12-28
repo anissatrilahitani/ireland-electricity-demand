@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ireland Electricity Demand Forecast</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div>
+      <p class="eyebrow">Energy forecasting portfolio · Anissa Tri Lahitani</p>
+      <h1>Ireland Electricity Demand Forecast</h1>
+      <p class="lede">How accurately can tomorrow’s hourly electricity demand in Ireland be forecast, and when should a planning team review that forecast?</p>
+    </div>
+    <div class="decision">
+      <p class="label">Recommended day-ahead method</p>
+      <p class="threshold" id="champion-name">—</p>
+      <p class="decision-note" id="decision-note">Loading evaluation…</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="kpis" id="kpis"></section>
+
+    <section>
+      <h2>Method comparison</h2>
+      <p class="section-note">The method is chosen on July and August 2026. The figures a planning team should trust are from September to November 2026, which were not used to choose the method.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th>Period</th>
+              <th>MAE (MW)</th>
+              <th>RMSE (MW)</th>
+              <th>MAPE</th>
+              <th>Evening peak MAE</th>
+              <th>Bias (MW)</th>
+            </tr>
+          </thead>
+          <tbody id="method-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <h2>One Irish day, forecast against what happened</h2>
+      <p class="section-note">The forecast for each hour uses only information available before that local day began. Tomorrow’s actual temperature and wind are not used.</p>
+      <div class="example-row" id="day-buttons"></div>
+      <label class="slider-label" for="day-select">Test date</label>
+      <select id="day-select"></select>
+      <svg id="day-chart" viewBox="0 0 720 280" role="img" aria-label="Actual demand and day-ahead forecast"></svg>
+      <p class="section-note" id="day-note"></p>
+    </section>
+
+    <section class="split">
+      <div>
+        <h2>Error by Irish local hour</h2>
+        <p class="section-note">The largest misses are in the afternoon, from 13:00 to 17:00. The error is the average absolute miss on the test period.</p>
+        <div id="hour-bars" class="bars"></div>
+      </div>
+      <div>
+        <h2>Error by previous-day temperature</h2>
+        <p class="section-note" id="temp-note"></p>
+        <div id="temp-bars" class="bars"></div>
+      </div>
+    </section>
+
+    <section class="split">
+      <div>
+        <h2>What the model relies on</h2>
+        <p class="section-note">Permutation importance on July and August 2026. A larger value means the validation error rose more when that input was shuffled.</p>
+        <div id="importance" class="bars"></div>
+      </div>
+      <div>
+        <h2>Hardest test days</h2>
+        <p class="section-note">These are the local dates with the highest average absolute error.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>MAE (MW)</th>
+                <th>Peak (MW)</th>
+                <th>Mean temp</th>
+              </tr>
+            </thead>
+            <tbody id="worst-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Why this matters, and what it does not show</h2>
+      <p class="section-note" id="context-note"></p>
+      <ul class="limits" id="limits"></ul>
+    </section>
+  </main>
+
+  <footer>
+    Supported by EirGrid Group Data. Weather from Met Éireann, Dublin Airport. Data-centre context from CSO MEC02. Portfolio project by Anissa Tri Lahitani.
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>

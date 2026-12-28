@@ -1,0 +1,6 @@
+data/raw/
+data/raw/cache/
+data/processed/*.duckdb
+__pycache__/
+.venv/
+*.pyc
