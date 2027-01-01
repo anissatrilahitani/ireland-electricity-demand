@@ -51,6 +51,8 @@ On the later test period:
 
 The model reduced average error by 23.5% against last week’s demand. It is still not safe as a capacity ceiling. On the test period it sat below actual demand in 64.8% of hours, and the evening peak was 58.6 MW low on average.
 
+The shareable briefing is `memo/ireland-electricity-demand-briefing.pdf`.
+
 ## Run
 
 ```powershell
